@@ -82,8 +82,19 @@ function! floaterm#terminal#open(bufnr, cmd, jobopts, config) abort
   endif
 
   if !bufexists(a:bufnr)
-    " change cwd
+    " change cwd: default to the directory of the current buffer, falling back
+    " to the last file buffer's directory and finally to Vim's cwd
     let savedcwd = getcwd()
+    if !has_key(a:config, 'cwd')
+      let l:dir = empty(expand('%')) || &buftype !=# '' ? '' : expand('%:p:h')
+      if empty(l:dir) || !isdirectory(l:dir)
+        let l:dir = get(g:, 'floaterm_last_dir', '')
+      endif
+      if empty(l:dir) || !isdirectory(l:dir)
+        let l:dir = savedcwd
+      endif
+      let a:config.cwd = l:dir
+    endif
     if has_key(a:config, 'cwd')
       call floaterm#path#chdir(a:config.cwd)
     endif

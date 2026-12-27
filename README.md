@@ -90,7 +90,10 @@ external terminals.
     path, the literal `<root>` which represents the project root directory,
     the literal `<buffer>` which specifies the directory of the active buffer,
     or the literal `<buffer-root>` which corresponds to the project root
-    directory of the active buffer.
+    directory of the active buffer. If `--cwd` is not given, a new floaterm
+    opens in the directory of the current buffer, or the last file buffer's
+    directory when the current buffer has no file name, falling back to Vim's
+    current working directory.
   - `name` name of the floaterm
   - `silent` If `--silent` is given, spawn a floaterm but not open the window,
     you may toggle it afterwards

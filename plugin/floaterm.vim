@@ -109,6 +109,26 @@ call s:bind_keymap(g:floaterm_keymap_show,   'FloatermShow')
 call s:bind_keymap(g:floaterm_keymap_kill,   'FloatermKill')
 call s:bind_keymap(g:floaterm_keymap_toggle, 'FloatermToggle')
 
+function! s:remember_dir() abort
+  if empty(expand('%')) || &buftype !=# ''
+    return
+  endif
+  let l:dir = expand('%:p:h')
+  if !empty(l:dir) && isdirectory(l:dir)
+    let g:floaterm_last_dir = l:dir
+  endif
+endfunction
+
+if !exists('g:floaterm_last_dir')
+  let g:floaterm_last_dir = ''
+endif
+call s:remember_dir()
+
+augroup floaterm_cwd
+  autocmd!
+  autocmd BufEnter * call s:remember_dir()
+augroup END
+
 " keep visible floaterms in sync with the editor size
 augroup floaterm_vimresized
   autocmd!
