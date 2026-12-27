@@ -68,7 +68,7 @@ g:floaterm_width                                 *g:floaterm_width*
 g:floaterm_height                                *g:floaterm_height*
     Type |Number| (number of lines) or |Float| (between 0 and 1).
     If |Float|, the height is relative to 'lines'.
-    Default value is 0.6.
+    Default value is 0.5.
 
 Visible floaterms are automatically resized and repositioned after
 |VimResized|, so windows sized with a |Float| follow the new editor size.

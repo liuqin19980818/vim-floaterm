@@ -16,7 +16,7 @@ let g:loaded_floaterm = 1
 let g:floaterm_shell            = get(g:, 'floaterm_shell', &shell)
 let g:floaterm_title            = get(g:, 'floaterm_title', 'floaterm($1/$2)')
 let g:floaterm_width            = get(g:, 'floaterm_width', 0.6)
-let g:floaterm_height           = get(g:, 'floaterm_height', 0.6)
+let g:floaterm_height           = get(g:, 'floaterm_height', 0.5)
 let g:floaterm_wintype          = get(g:, 'floaterm_wintype', 'float')
 " Whether to close the floaterm window once the job gets finished.
 " Available: 'always', 'never', 'smart' (see g:floaterm_autoclose in the doc)

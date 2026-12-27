@@ -241,7 +241,7 @@ Default: `0.6`
 Type `Number` (number of lines) or `Float` (between 0 and 1). If `Float`, the
 height is relative to `&lines`.
 
-Default: `0.6`
+Default: `0.5`
 
 #### **`g:floaterm_position`**
 
